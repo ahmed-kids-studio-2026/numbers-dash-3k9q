@@ -186,13 +186,11 @@ footer.page{max-width:1240px;margin:auto;padding:6px 14px 26px;color:#8d84b8;fon
       body.appendChild(list('مستني قرارك','w', n.waiting, n.pending));
     }
 
-    var foot = el('div','foot');
-    if(n.pending){
-      foot.textContent = 'بيانات الرقم ده بتتجمع دلوقتي. العمود هيتفضل زي ما هو لحد ما توصل حالته — مفيش حاجة مكتوبة بالتخمين.';
-    }else{
+    if(!n.pending){
+      var foot = el('div','foot');
       foot.textContent = 'آخر تحديث للعمود: ' + fmt(n.updated);
+      body.appendChild(foot);
     }
-    body.appendChild(foot);
 
     col.appendChild(body);
     board.appendChild(col);
