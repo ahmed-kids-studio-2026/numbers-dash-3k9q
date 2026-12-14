@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة الأرقام التلاتة — شغل كل رقم</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#1a1530;color:#f3eeff;font-family:"Noto Naskh Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;line-height:1.55;-webkit-text-size-adjust:100%}
+header.top{padding:12px 14px 14px;background:#251d47;border-bottom:3px solid #6d4fd6}
+h1{font-size:20px;margin:0 0 4px}
+.sub{color:#b9aee6;font-size:13px;margin:0}
+.stamp{display:inline-block;margin-top:8px;background:#33286a;border:2px solid #6d4fd6;border-radius:6px;padding:3px 10px;font-size:12px;color:#f3eeff}
+main{padding:12px;max-width:1240px;margin:auto}
+.howto{background:#241c46;border:2px solid #6d4fd6;border-radius:8px;padding:10px 12px;font-size:13px;color:#d9d1f5;margin:0 0 14px}
+.howto b{color:#ffcb2f}
+.board{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media(min-width:980px){.board{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.col{background:#241c46;border:2px solid #33286a;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.col.pending{border-style:dashed;border-color:#4a3d7a;background:#1f1939}
+.colhead{padding:10px 12px;background:#2a2150;border-bottom:3px solid var(--ac,#6d4fd6)}
+.colhead .name{font-size:17px;font-weight:bold;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--ac,#6d4fd6);display:inline-block;flex:0 0 auto}
+.phone{font-size:12px;color:#b9aee6;margin-top:2px;direction:ltr;text-align:right;unicode-bidi:embed}
+.body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:12px;flex:1}
+.kv{background:#1e1838;border:1px solid #3a2f66;border-radius:8px;padding:8px 10px;font-size:13px}
+.kv .k{color:#b9aee6;font-size:12px;display:block}
+.kv .v{font-weight:bold;word-break:break-word}
+h3{font-size:13px;margin:0 0 6px;color:#ffcb2f;letter-spacing:.2px}
+h3.p{color:#9ef0c4}
+h3.w{color:#ffb4a8}
+ul{margin:0;padding:0;list-style:none}
+li{background:#1e1838;border:1px solid #3a2f66;border-radius:8px;padding:7px 9px;margin:0 0 6px;font-size:13px}
+li:last-child{margin-bottom:0}
+li b{display:block;font-size:13.5px;margin-bottom:1px}
+li span{color:#c8c0e8;font-size:12.5px;display:block}
+.empty{color:#8d84b8;font-size:13px;background:#1e1838;border:1px dashed #4a3d7a;border-radius:8px;padding:10px;text-align:center}
+.foot{margin-top:auto;padding-top:10px;border-top:1px solid #33286a;color:#9a91c4;font-size:11.5px}
+footer.page{max-width:1240px;margin:auto;padding:6px 14px 26px;color:#8d84b8;font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+
+<script id="dash-data" type="application/json">
+{
+  "updated": "2026-12-14T12:57:00+04:00",
+  "numbers": [
+    {
+      "key": "primary",
+      "name": "الرقم الأساسي",
+      "phone": "+20 ··· 9711",
+      "accent": "#ffcb2f",
+      "pending": false,
+      "slack": "الورك سبيس الأساسي (اللي بنتكلم فيه هنا)",
+      "updated": "2026-12-14T12:57:00+04:00",
+      "owns": [
+        {"t": "استوديو فيديو الأطفال", "d": "سلسلة آمنة وعبدالله: العقيدة والأدعية، الأصوات جوري وتيم"},
+        {"t": "فيلم «إنما الأعمال بالنيات»", "d": "الأربعين النووية، الحديث الأول، على فلو"},
+        {"t": "مسلسل الكرتون ثلاثي الأبعاد", "d": "فلفل ومشمش، حلقة قصيرة أفقية بتتبني على فلو"},
+        {"t": "خط المنتجات الرقمية", "d": "تراكر حفظ القرآن للأطفال لجمهور «طفلي حكاية»"}
+      ],
+      "progress": [
+        {"t": "النووي ١", "d": "السكريبت والتوقيتات وخطة المشاهد جاهزة. التصوير واقف لأن رصيد فلو ١ كريدت بس، والتجديد ٢٧ ديسمبر."},
+        {"t": "فلفل", "d": "الحلقة التجريبية خلصت (٢١ ثانية، ٧٢٠p) واتبعتت. الشوت الأخير محتاج إعادة توليد لأن الفرو بيتغير فيه."},
+        {"t": "تراكر القرآن", "d": "نسخة أولى ١٠ صفحات A4 جاهزة، مش منشورة ولا معروضة للبيع."},
+        {"t": "الاستوديو", "d": "كود فريق الإنتاج شغال، وآخر مخرج فعلي هو فيلم فلفل."}
+      ],
+      "waiting": [
+        {"t": "النووي ١", "d": "يصرف ١١٠ كريدت على المشاهد الكاملة، ولا يستنى تجديد ٢٧ ديسمبر؟"},
+        {"t": "فلفل", "d": "حكمه على النسخة النهائية، وإعادة توليد الشوت الأخير."},
+        {"t": "تراكر القرآن", "d": "تقييمه من ١٠٠ والتعديلات، وقرار فين يتباع."}
+      ]
+    },
+    {
+      "key": "eg",
+      "name": "المصري 301",
+      "phone": "+20 ··· 0301",
+      "accent": "#4ade80",
+      "pending": true,
+      "slack": "المصري 301",
+      "updated": null,
+      "owns": [],
+      "progress": [],
+      "waiting": []
+    },
+    {
+      "key": "om",
+      "name": "العماني",
+      "phone": "+968 ··· 0311",
+      "accent": "#60a5fa",
+      "pending": true,
+      "slack": null,
+      "updated": null,
+      "owns": [],
+      "progress": [],
+      "waiting": []
+    }
+  ]
+}
+</script>
+
+<header class="top">
+  <h1>لوحة الأرقام التلاتة</h1>
+  <p class="sub">كل رقم في عمود: الورك سبيس، الشغل اللي عليه، اللي شغال فيه، واللي مستني قرار منك.</p>
+  <span class="stamp" id="stamp"></span>
+</header>
+
+<main>
+  <p class="howto">
+    <b>الصفحة مش لايف من عند الأرقام التانية.</b>
+    البيانات بتتجمع منهم، وأنا بستبدل البلوك اللي فوق وبس. التاريخ تحت كل عمود هو آخر مرة وصلت فيها معلومة عن الرقم ده.
+  </p>
+  <div class="board" id="board"></div>
+</main>
+
+<footer class="page">الصفحة دي للعرض بس. مفيش بيانات بتتكتب من هنا.</footer>
+
+<script>
+(function(){
+  var data = JSON.parse(document.getElementById('dash-data').textContent);
+  var board = document.getElementById('board');
+
+  function fmt(iso){
+    if(!iso) return 'لسه مفيش تحديث';
+    var d = new Date(iso);
+    try{
+      return new Intl.DateTimeFormat('ar-EG',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Muscat'}).format(d);
+    }catch(e){
+      return iso;
+    }
+  }
+
+  function el(tag, cls, txt){
+    var n = document.createElement(tag);
+    if(cls) n.className = cls;
+    if(txt != null) n.textContent = txt;
+    return n;
+  }
+
+  function list(title, cls, items, pending){
+    var h = el('h3', cls, title);
+    var wrap = document.createDocumentFragment();
+    wrap.appendChild(h);
+    if(!items || !items.length){
+      wrap.appendChild(el('div','empty', pending ? 'مفيش بيانات لسه' : 'مفيش حاجة'));
+      return wrap;
+    }
+    var ul = el('ul');
+    items.forEach(function(it){
+      var li = el('li');
+      li.appendChild(el('b', null, it.t));
+      if(it.d) li.appendChild(el('span', null, it.d));
+      ul.appendChild(li);
+    });
+    wrap.appendChild(ul);
+    return wrap;
+  }
+
+  document.getElementById('stamp').textContent = 'آخر تحديث للصفحة: ' + fmt(data.updated);
+
+  data.numbers.forEach(function(n){
+    var col = el('section','col' + (n.pending ? ' pending' : ''));
+    col.style.setProperty('--ac', n.accent || '#6d4fd6');
+
+    var head = el('div','colhead');
+    var nm = el('div','name');
+    nm.appendChild(el('span','dot'));
+    nm.appendChild(el('span', null, n.name));
+    head.appendChild(nm);
+    head.appendChild(el('div','phone', n.phone));
+    col.appendChild(head);
+
+    var body = el('div','body');
+
+    var kv = el('div','kv');
+    kv.appendChild(el('span','k','الورك سبيس على سلاك'));
+    kv.appendChild(el('span','v', n.slack || 'لسه مش معروف'));
+    body.appendChild(kv);
+
+    if(n.pending){
+      body.appendChild(el('div','empty','حالة الرقم ده بتتجمع دلوقتي. اللي هيوصل من عنده هيتحط هنا زي ما هو، من غير أي تخمين.'));
+    }else{
+      body.appendChild(list('الشغل اللي عليه','', n.owns, n.pending));
+      body.appendChild(list('شغال فيه دلوقتي','p', n.progress, n.pending));
+      body.appendChild(list('مستني قرارك','w', n.waiting, n.pending));
+    }
+
+    var foot = el('div','foot');
+    if(n.pending){
+      foot.textContent = 'بيانات الرقم ده بتتجمع دلوقتي. العمود هيتفضل زي ما هو لحد ما توصل حالته — مفيش حاجة مكتوبة بالتخمين.';
+    }else{
+      foot.textContent = 'آخر تحديث للعمود: ' + fmt(n.updated);
+    }
+    body.appendChild(foot);
+
+    col.appendChild(body);
+    board.appendChild(col);
+  });
+})();
+</script>
+</body>
+</html>
